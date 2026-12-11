@@ -195,8 +195,11 @@ function addToSessionCount(amount) {
 function setCookie(name, value, days) {
     const expires = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toUTCString();
     const secure = location.protocol === "https:" ? "; Secure" : "";
+    // Limit the cookie to this project's folder, because every GitHub Pages
+    // project on carrnellb.github.io shares the same domain
+    const path = location.pathname.replace(/[^/]*$/, "") || "/";
     document.cookie = name + "=" + encodeURIComponent(value) +
-        "; expires=" + expires + "; path=/; SameSite=Lax" + secure;
+        "; expires=" + expires + "; path=" + path + "; SameSite=Lax" + secure;
 }
 
 function getCookie(name) {
