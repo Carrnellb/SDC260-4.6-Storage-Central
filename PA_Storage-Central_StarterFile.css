@@ -1,0 +1,567 @@
+/*
+    Assignment: SDC260 4.6 Performance Assessment - Storage Central
+    Author: Carrnell Baskerville
+    Date: December 10, 2026
+    Purpose: Styles the Willow & Pine Crafts storefront. The provided craft
+             theme is kept, and new sections style the product details, the
+             cart panel, the add-to-cart animations and notification, the
+             last-purchase panel and the layout on tablets and phones.
+*/
+
+/* =========================================
+     CRAFT STORE THEME PROVIDED
+     YOU MAY EDIT THIS FILE
+========================================= */
+
+/* =========================================
+     RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================
+     BODY
+========================================= */
+
+body {
+    background: #f5f1ea;
+    color: #3f3128;
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* =========================================
+     HEADER
+========================================= */
+
+header {
+    background: #6b4f3a;
+    color: white;
+    padding: 1rem 2rem;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .2);
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* =========================================
+     PAGE LAYOUT
+========================================= */
+
+main {
+    padding-right: 360px;
+}
+
+/* =========================================
+     HERO
+========================================= */
+
+.welcome-section {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(135deg, #efe6d8, #f7f3ee);
+    border-bottom: 2px solid #d7c3ab;
+}
+
+.welcome-section h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+/* =========================================
+     PRODUCTS
+========================================= */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    padding: 2rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    position: relative;
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, .15);
+}
+
+.product-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+}
+
+.product-content {
+    padding: 1.25rem;
+}
+
+.product-content h3 {
+    margin-bottom: .75rem;
+}
+
+/* =========================================
+     BUTTONS
+========================================= */
+
+button {
+    width: 100%;
+    padding: .8rem;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    margin-top: 1rem;
+    background: #8b5e3c;
+    color: white;
+    transition: .3s;
+}
+
+button:hover {
+    background: #6b4f3a;
+}
+
+button:focus {
+    outline: 3px solid #0ea5e9;
+}
+
+button:disabled {
+    cursor: not-allowed;
+}
+
+/* =========================================
+     OUT OF STOCK
+========================================= */
+
+.out-of-stock {
+    opacity: .4;
+    filter: grayscale(100%);
+}
+
+/* =========================================
+     TOOLTIP
+========================================= */
+
+.mouse-tooltip {
+    position: fixed;
+    pointer-events: none;
+    background: #991b1b;
+    color: white;
+    padding: .5rem .75rem;
+    border-radius: 8px;
+    opacity: 0;
+    z-index: 9999;
+}
+
+.mouse-tooltip.show {
+    opacity: 1;
+}
+
+/* =========================================
+     RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 900px) {
+    main { 
+        padding-right: 0; 
+    }
+}
+
+/* =========================================
+     STUDENT ADDITIONS BELOW
+     (Carrnell Baskerville, December 10, 2026)
+========================================= */
+
+/* =========================================
+     HEADER AND CART LINK
+     On wide screens the header stops where the cart panel starts.
+========================================= */
+
+header {
+    margin-right: 360px;
+}
+
+header h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: .03em;
+}
+
+.cart-link {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: .4rem .9rem;
+    border: 2px solid rgba(255, 255, 255, .6);
+    border-radius: 999px;
+}
+
+.cart-link:hover,
+.cart-link:focus {
+    background: rgba(255, 255, 255, .15);
+    outline: 3px solid #0ea5e9;
+}
+
+.cart-badge {
+    display: inline-block;
+    min-width: 1.6rem;
+    margin-left: .3rem;
+    padding: 0 .4rem;
+    border-radius: 999px;
+    background: #f5f1ea;
+    color: #6b4f3a;
+    text-align: center;
+}
+
+/* =========================================
+     WELCOME AND SECTION TITLES
+========================================= */
+
+.welcome-section h2,
+.section-title,
+.last-purchased h2,
+.cart-panel h2 {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+#welcome-message {
+    max-width: 640px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+.section-title {
+    padding: 2rem 2rem 0;
+    font-size: 1.8rem;
+}
+
+/* =========================================
+     PRODUCT DETAILS
+========================================= */
+
+.product-description {
+    font-size: .95rem;
+    min-height: 3.2em;
+}
+
+.product-price {
+    margin-top: .75rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #8b5e3c;
+}
+
+.product-stock {
+    font-size: .9rem;
+    color: #6b5a4c;
+}
+
+/* Out-of-stock cards: no hover lift, and the "not allowed" cursor on the whole card */
+.product-card.out-of-stock {
+    cursor: not-allowed;
+}
+
+.product-card.out-of-stock:hover {
+    transform: none;
+}
+
+/* Let the card receive mouse moves over the disabled button so the tooltip follows the cursor */
+.product-card.out-of-stock button:disabled {
+    pointer-events: none;
+}
+
+button:disabled {
+    background: #9c9087;
+}
+
+/* =========================================
+     CART PANEL
+     Fixed on the right on wide screens (matches main's 360px padding).
+========================================= */
+
+.cart-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 360px;
+    height: 100vh;
+    overflow-y: auto;
+    padding: 1.5rem;
+    background: #fffdf9;
+    border-left: 2px solid #d7c3ab;
+    box-shadow: -6px 0 20px rgba(0, 0, 0, .08);
+    z-index: 10;
+}
+
+.cart-panel h2 {
+    font-size: 1.6rem;
+    margin-bottom: .25rem;
+}
+
+.cart-summary {
+    color: #6b5a4c;
+    margin-bottom: 1rem;
+}
+
+.cart-items {
+    list-style: none;
+}
+
+.cart-item {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: .4rem .75rem;
+    padding: .85rem 0;
+    border-bottom: 1px solid #eadfce;
+}
+
+.cart-item-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.cart-item-name {
+    font-weight: bold;
+}
+
+.cart-item-price {
+    font-size: .85rem;
+    color: #6b5a4c;
+}
+
+.cart-item-total {
+    grid-column: 2;
+    grid-row: 1;
+    font-weight: bold;
+    align-self: start;
+}
+
+.qty-controls {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.qty-controls button {
+    width: auto;
+    margin-top: 0;
+    padding: .3rem .7rem;
+    border-radius: 8px;
+}
+
+.qty {
+    min-width: 1.5rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.qty-controls .remove-btn {
+    margin-left: auto;
+    background: transparent;
+    color: #991b1b;
+    text-decoration: underline;
+}
+
+.qty-controls .remove-btn:hover {
+    background: #fbeaea;
+}
+
+.cart-empty {
+    padding: 1rem 0;
+    color: #6b5a4c;
+    font-style: italic;
+}
+
+.cart-total {
+    margin-top: 1rem;
+    font-size: 1.25rem;
+}
+
+.session-count {
+    margin-top: .25rem;
+    font-size: .9rem;
+    color: #6b5a4c;
+}
+
+.cart-actions {
+    display: flex;
+    gap: .75rem;
+}
+
+.btn-secondary {
+    background: transparent;
+    color: #6b4f3a;
+    border: 2px solid #8b5e3c;
+}
+
+.btn-secondary:hover {
+    background: #efe6d8;
+}
+
+/* =========================================
+     LAST PURCHASE (COOKIE)
+========================================= */
+
+.last-purchased {
+    margin: 0 2rem 2rem;
+    padding: 1.5rem;
+    background: #efe6d8;
+    border-radius: 20px;
+}
+
+.last-purchased h2 {
+    margin-bottom: .5rem;
+}
+
+.last-purchased ul {
+    margin-left: 1.25rem;
+}
+
+.purchase-date {
+    color: #6b5a4c;
+    margin-bottom: .25rem;
+}
+
+/* =========================================
+     STEP 11: VISUAL INDICATION ANIMATIONS
+     Bounce on the product card, green flash on the cart panel,
+     and a notification message that slides up from the bottom.
+========================================= */
+
+@keyframes bounce {
+    0%   { transform: translateY(0); }
+    30%  { transform: translateY(-14px); }
+    55%  { transform: translateY(0); }
+    75%  { transform: translateY(-6px); }
+    100% { transform: translateY(0); }
+}
+
+.product-card.bounce {
+    animation: bounce .6s ease;
+}
+
+@keyframes cart-flash {
+    0%   { background: #fffdf9; }
+    30%  { background: #dcfce7; }
+    100% { background: #fffdf9; }
+}
+
+.cart-panel.cart-flash {
+    animation: cart-flash .9s ease;
+}
+
+.toast {
+    position: fixed;
+    left: calc((100% - 360px) / 2);   /* centered over the products, not the cart */
+    bottom: 1.5rem;
+    transform: translate(-50%, 150%);
+    padding: .8rem 1.4rem;
+    border-radius: 999px;
+    background: #2f5d3a;
+    color: white;
+    font-weight: bold;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .2);
+    opacity: 0;
+    transition: transform .3s ease, opacity .3s ease;
+    z-index: 20;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+    opacity: 1;
+}
+
+/* =========================================
+     FOOTER
+========================================= */
+
+footer {
+    margin-right: 360px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: .9rem;
+    color: #6b5a4c;
+    border-top: 1px solid #d7c3ab;
+}
+
+/* =========================================
+     RESPONSIVE: TABLETS AND PHONES
+     The cart moves below the products and the header spans the full width.
+========================================= */
+
+@media (max-width: 900px) {
+    header,
+    footer {
+        margin-right: 0;
+    }
+
+    .toast {
+        left: 50%;
+    }
+
+    .cart-panel {
+        position: static;
+        width: auto;
+        height: auto;
+        margin: 0 2rem 2rem;
+        border: 2px solid #d7c3ab;
+        border-radius: 20px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, .08);
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        gap: .5rem;
+    }
+
+    .welcome-section {
+        padding: 2.5rem 1.25rem;
+    }
+
+    .welcome-section h2 {
+        font-size: 1.9rem;
+    }
+
+    .product-grid {
+        padding: 1.25rem;
+        grid-template-columns: 1fr;
+    }
+
+    .last-purchased,
+    .cart-panel {
+        margin: 0 1.25rem 1.25rem;
+    }
+
+    .cart-actions {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+/* Respect visitors who turn off motion in their system settings */
+@media (prefers-reduced-motion: reduce) {
+    .product-card,
+    .product-card.bounce,
+    .cart-panel.cart-flash,
+    .toast {
+        animation: none;
+        transition: none;
+    }
+}

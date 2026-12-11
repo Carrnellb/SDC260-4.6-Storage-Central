@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!--
+        Assignment: SDC260 4.6 Performance Assessment - Storage Central
+        Author: Carrnell Baskerville
+        Date: December 10, 2026
+        Purpose: Storefront page for Willow & Pine Crafts, an artisan who sells
+                 handmade goods. It holds the header with the cart link, the
+                 welcome banner, the product grid that JavaScript fills in, the
+                 last-purchase panel (read from a cookie) and the shopping cart.
+                 It links the craft theme stylesheet and the storefront script.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Willow & Pine Crafts</title>
+
+    <!-- STEP 4: Link the external stylesheet and the external JavaScript file -->
+    <link rel="stylesheet" href="PA_Storage-Central_StarterFile.css">
+    <script src="PA_Storage-Central_StarterFile.js" defer></script>
+</head>
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+    <header>
+        <nav aria-label="Main">
+            <h1>Willow & Pine Crafts</h1>
+            <!-- Jumps to the cart (most useful on phones, where the cart sits below the products) -->
+            <a href="#cart" id="cart-link" class="cart-link">
+                Cart <span id="cart-badge" class="cart-badge" aria-label="items in cart">0</span>
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =========================================
+             WELCOME BANNER
+        ========================================= -->
+        <section class="welcome-section">
+            <h2>Handmade With Care</h2>
+            <p id="welcome-message"></p>
+        </section>
+
+        <!-- =========================================
+             STEP 5: PRODUCTS
+             The six product cards are built by JavaScript from the
+             product list in the script file.
+        ========================================= -->
+        <section aria-labelledby="products-heading">
+            <h2 id="products-heading" class="section-title">Shop the Collection</h2>
+            <div id="product-grid" class="product-grid"></div>
+        </section>
+
+        <!-- =========================================
+             STEP 9: LAST PURCHASE (read from a cookie)
+        ========================================= -->
+        <section class="last-purchased" aria-labelledby="last-purchased-heading">
+            <h2 id="last-purchased-heading">Your Last Purchase</h2>
+            <div id="last-purchased">
+                <p>No purchases yet.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================
+         STEP 6: SHOPPING CART
+    ========================================= -->
+    <aside id="cart" class="cart-panel" aria-labelledby="cart-heading">
+        <h2 id="cart-heading">Your Cart</h2>
+
+        <p class="cart-summary" aria-live="polite">
+            <span id="cart-count">0</span> items in your cart
+        </p>
+
+        <ul id="cart-items" class="cart-items"></ul>
+        <p id="cart-empty" class="cart-empty">Your cart is empty.</p>
+
+        <p class="cart-total">
+            Total: <strong id="cart-total">$0.00</strong>
+        </p>
+
+        <!-- STEP 8: Count of items added during this browsing session -->
+        <p class="session-count">
+            Items added this session: <strong id="session-count">0</strong>
+        </p>
+
+        <div class="cart-actions">
+            <button type="button" id="clear-cart" class="btn-secondary">Clear Cart</button>
+            <button type="button" id="checkout">Checkout</button>
+        </div>
+    </aside>
+
+    <!-- Add-to-cart notification (STEP 11) and the out-of-stock cursor tooltip (STEP 10) -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <div id="mouse-tooltip" class="mouse-tooltip" aria-hidden="true">Out of Stock</div>
+
+    <footer>
+        <p>&copy; 2026 Willow &amp; Pine Crafts &middot; Built by Carrnell Baskerville (carbas9620) for SDC260 Web Interface Design</p>
+    </footer>
+
+</body>
+</html>
